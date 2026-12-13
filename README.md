@@ -2,11 +2,11 @@
 
 <img src="public/icon-512.png" alt="PrintMate AI Logo" width="96" height="96" />
 
-# PrintMate AI
+# PrintMate 3D
 
-**Professional 3D Print Studio — Web & Mobile**
+**Professional 3D Printing Companion — Web & Mobile**
 
-A full-stack 3D printing workspace with a real-time WebGL model inspector, AI-assisted cost estimator, live printer monitoring, and a 147-model catalog — available as a Next.js web app and a React Native mobile app.
+Inspect, calculate, and print with ease. A full-stack 3D printing workspace with a real-time WebGL model inspector, AI-assisted cost estimator, live printer monitoring, and a 147-model catalog.
 
 <br/>
 
@@ -21,6 +21,26 @@ A full-stack 3D printing workspace with a real-time WebGL model inspector, AI-as
 
 ---
 
+## 🌐 Web App
+
+> Design. Preview. Print.
+
+<div align="center">
+  <img src="docs/mockups/mockup-web-showcase.png" alt="PrintMate 3D — Web App Showcase" width="100%" />
+</div>
+
+---
+
+## 📱 Mobile App
+
+> Design. Inspect. Print.
+
+<div align="center">
+  <img src="docs/mockups/mockup-mobile-screens.png" alt="PrintMate 3D — Mobile App Screens" width="100%" />
+</div>
+
+---
+
 ## 📋 Table of Contents
 
 - [Overview](#-overview)
@@ -28,8 +48,6 @@ A full-stack 3D printing workspace with a real-time WebGL model inspector, AI-as
 - [Tech Stack](#-tech-stack)
 - [Project Structure](#-project-structure)
 - [Getting Started](#-getting-started)
-  - [Web App](#web-app-nextjs)
-  - [Mobile App](#mobile-app-react-native)
 - [Model Catalog](#-model-catalog)
 - [Architecture](#-architecture)
 - [Contributing](#-contributing)
@@ -38,35 +56,38 @@ A full-stack 3D printing workspace with a real-time WebGL model inspector, AI-as
 
 ## 🎯 Overview
 
-PrintMate AI is a professional-grade tool for 3D printing businesses and hobbyists. Upload any STL or 3MF file (or pick from the built-in catalog), inspect its geometry in a real-time 3D viewport, generate an itemized cost quote, and send the job directly to a connected printer — all from one place.
+PrintMate 3D is a professional-grade tool for 3D printing businesses and hobbyists. Upload any STL or 3MF file (or pick from the built-in 147-model catalog), inspect its geometry in a real-time 3D viewport, generate an itemized cost quote, and send the job directly to a connected printer — all from one place.
 
-The same experience runs on web and on iOS/Android via a React Native app that shares the same data model and business logic.
+The same experience runs on web (Next.js) and natively on iOS & Android via React Native, sharing the same data model and business logic.
 
 ---
 
 ## ✨ Features
 
 ### 🌐 Web App
+
 | Feature | Description |
 |---|---|
-| **3D WebGL Viewport** | Hardware-accelerated Three.js viewer with orbit controls, wireframe, solid, and MatCap shading modes |
-| **STL / 3MF Upload** | Drag-and-drop parser with instant mesh diagnostics — triangle count, watertight check, degenerate faces |
-| **147-Model Catalog** | Verified printable models across 10 categories with real dimensions and thumbnail previews |
-| **Cost Estimator** | Itemized quote — material, electricity, waste buffer — with INR / USD / EUR currency support |
-| **Print Invoice** | Shareable PDF-style invoice with client name, specs, and cost breakdown |
-| **Slicer Tips** | Per-model recommendations for layer height, infill, supports, and bed adhesion |
+| **3D WebGL Viewport** | Hardware-accelerated Three.js viewer — orbit, wireframe, solid, MatCap, Surface Normals shading |
+| **STL / 3MF Upload** | Drag-and-drop parser with instant mesh diagnostics — triangles, watertight, degenerate faces |
+| **147-Model Catalog** | Verified printable models across 10 categories with dimensions and thumbnail previews |
+| **Cost Estimator** | Itemized quote — material, electricity, waste buffer — INR / USD / EUR |
+| **Print Invoice** | Shareable PDF-style invoice with client name, specs, and full cost breakdown |
+| **Slicer Tips** | Per-model recommendations: layer height, infill, supports, bed adhesion |
 | **Image → STL** | AI-assisted image-to-3D conversion with organic mesh generation |
 | **Print Simulator** | Animated toolpath preview for FDM/SLA layer simulation |
 
 ### 📱 Mobile App (React Native)
+
 | Feature | Description |
 |---|---|
-| **Full 3D Viewport** | WebGL via WebView with pinch zoom, orbit, turntable, shading presets, and fullscreen mode |
-| **Virtualized Gallery** | FlatList with threshold-based pagination — loads 12 cards at a time, appends on scroll |
+| **Full 3D Viewport** | WebGL via WebView — pinch zoom, orbit, turntable, shading presets, fullscreen |
+| **Virtualized Gallery** | FlatList with threshold-based pagination — 12 cards per page, appends on scroll |
 | **Live Printer Monitor** | Circular progress ring, nozzle/bed temps, pause and cancel controls |
-| **Add Printer Wizard** | 4-step onboarding for Bambu Lab, Creality, Prusa, Anycubic, Elegoo, and generic printers |
+| **Add Printer Wizard** | 4-step onboarding for Bambu Lab, Creality, Prusa, Anycubic, Elegoo |
+| **Cost Estimator** | Material selection, infill density, real-time cost with PDF invoice export |
+| **Printer Fleet** | Manage multiple printers, view live status, temperatures, and print progress |
 | **Multilingual** | Full EN / हिंदी / ગુજરાતી translations with live switching |
-| **Dark / Light Theme** | System-aware with manual override |
 | **Safe Area** | Correct insets on every screen and modal — including Dynamic Island iPhones |
 
 ---
@@ -109,7 +130,7 @@ PrintMateAI/
 │   │   ├── calculator/           # Cost estimator & invoice
 │   │   ├── inspector/            # Mesh diagnostics cards
 │   │   ├── simulator/            # Print simulation modal
-│   │   └── image-to-stl/        # AI conversion studio
+│   │   └── image-to-stl/         # AI conversion studio
 │   ├── data/
 │   │   ├── sample-models.json    # 147-model catalog
 │   │   └── sample-models.ts      # Typed catalog loader
@@ -138,12 +159,17 @@ PrintMateAI/
 │       │   ├── modelThumbnails.ts # Static require() thumbnail map
 │       │   └── printerPresets.ts # Brand & model presets
 │       ├── context/
-│       │   └── AppContext.tsx    # Global state (models, printers, currency)
+│       │   └── AppContext.tsx    # Global state — models, printers, currency
 │       └── constants/
 │           └── languages/        # EN / HI / GU translation strings
 │
+├── docs/
+│   └── mockups/                  # App showcase images
+│       ├── mockup-web-showcase.png
+│       └── mockup-mobile-screens.png
+│
 └── public/
-    └── models/                   # STL/3MF files & thumbnails (local only)
+    └── models/                   # STL/3MF files & thumbnails (local only, gitignored)
 ```
 
 ---
@@ -160,28 +186,22 @@ PrintMateAI/
 ### Web App (Next.js)
 
 ```bash
-# 1. Install dependencies
+# Install dependencies
 npm install
 
-# 2. Start dev server
+# Start dev server
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000)
 
 ```bash
-# Run tests
-npm test
-
-# Type check
-npm run typecheck
-
-# Production build
-npm run build && npm start
+npm test          # unit tests
+npm run typecheck # TypeScript check
+npm run build     # production build
 ```
 
-> **Note:** The web app reads STL/3MF files from `public/models/samples/`.
-> These are excluded from git due to size (~9.6 GB). Copy your model files there before running locally.
+> **Note:** STL/3MF files live in `public/models/samples/` — excluded from git due to size (~9.6 GB). Copy your model files there before running locally.
 
 ---
 
@@ -190,27 +210,22 @@ npm run build && npm start
 ```bash
 cd PrintMateMobile
 
-# 1. Install dependencies
+# Install dependencies
 npm install
 
-# 2. iOS — install pods
+# iOS — install pods
 cd ios && bundle exec pod install && cd ..
 
-# 3. Run on iOS simulator
-npm run ios
-
-# 4. Run on Android emulator
-npm run android
+# Run
+npm run ios      # iOS simulator
+npm run android  # Android emulator
 ```
-
-> **Note:** The app uses `useSafeAreaInsets` from `react-native-safe-area-context` to handle
-> notches and home indicators. Make sure `SafeAreaProvider` is wrapping the root in `App.tsx` (it is).
 
 ---
 
 ## 📦 Model Catalog
 
-The catalog ships as a typed JSON file (`src/data/sample-models.json`) with **147 verified STL/3MF models** across 10 categories.
+147 verified STL/3MF models across 10 categories, shipped as a typed JSON catalog.
 
 | Category | Count | Examples |
 |---|---|---|
@@ -220,12 +235,10 @@ The catalog ships as a typed JSON file (`src/data/sample-models.json`) with **14
 | ⚙️ Mechanical | 9 | Engine crankcase, turbofan, bolt |
 | 🔧 Functional | 12 | Phone stand, cable clips, wall mounts |
 | 🏛 Architecture | 5 | Gothic castle, lighthouse, cathedral |
-| 🚗 Vehicles | 4 | X-Wing, DeLorean, jetliner |
+| 🚀 Vehicles | 4 | X-Wing, DeLorean, jetliner |
 | 🔬 Science | 4 | DNA helix, femur, cranial scan |
-| 📐 Calibration | 1 | 20mm calibration cube |
-| 🩺 Diagnostic | 1 | Defective mesh (test file) |
-
-Each entry includes real dimensions (mm), triangle count, expected print status, license, and optional multi-part assembly structure.
+| 📐 Calibration | 1 | 20 mm calibration cube |
+| 🩺 Diagnostic | 1 | Defective mesh test file |
 
 ---
 
@@ -233,48 +246,43 @@ Each entry includes real dimensions (mm), triangle count, expected print status,
 
 ### Gallery Pagination (Mobile)
 
-The gallery uses React Native `FlatList` with threshold-based incremental loading instead of rendering all 148 cards at once:
+FlatList with threshold-based incremental loading — renders 12 cards on open, appends the next 12 when the user scrolls to 50% of the remaining list. Filter or search resets back to page 1.
 
 ```
-PAGE_SIZE = 12
-onEndReachedThreshold = 0.5   ← triggers next page at 50% scroll depth
-windowSize = 5                ← keeps ~5 pages in memory, recycles the rest
+PAGE_SIZE = 12  ·  onEndReachedThreshold = 0.5  ·  windowSize = 5
 ```
-
-Changing the search query or category filter resets back to page 1 automatically.
 
 ### Safe Area Strategy
 
-Instead of relying on a single outer `SafeAreaView`, insets are applied at the component level:
+Insets are applied at the component level rather than relying on a single outer wrapper:
 
-- **`Header`** — adds `insets.top` to its own padding, so every screen and modal that uses a Header gets correct status bar clearance automatically
-- **Modal bottom bars** — each CTA bar adds `insets.bottom` so buttons never hide behind the home indicator
-- **`BottomSheetPicker`** — dynamic `paddingBottom: insets.bottom + 20`
+- **`Header`** — adds `insets.top` dynamically, so every screen and modal gets correct status bar clearance
+- **Modal bottom bars** — each CTA bar adds `insets.bottom` so buttons clear the home indicator
+- **`BottomSheetPicker`** — `paddingBottom: insets.bottom + 20`
 
 ### Currency System
 
-All prices are stored in INR internally. The `currencyConfig.rateToInr` multiplier converts at display time — no data migration needed when switching currencies.
+All prices stored in INR internally. `currencyConfig.rateToInr` converts at display time — no data migration when switching currencies.
 
 ---
 
 ## 🤝 Contributing
 
 ```bash
-# Fork the repo, then:
 git checkout -b feat/your-feature
 git commit -m "feat: describe your change"
 git push origin feat/your-feature
 # Open a Pull Request
 ```
 
-Please keep commits small and scoped. TypeScript must pass (`npm run typecheck`) before opening a PR.
+TypeScript must pass (`npm run typecheck`) before opening a PR.
 
 ---
 
 <div align="center">
 
-Built with ☕ and a lot of filament.
+**Design. Inspect. Print.**
 
-**[github.com/mrvirani/PrintMateAI](https://github.com/mrvirani/PrintMateAI)**
+[github.com/mrvirani/PrintMateAI](https://github.com/mrvirani/PrintMateAI)
 
 </div>
