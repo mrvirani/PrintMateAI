@@ -5,6 +5,7 @@ import {
   ScrollView,
   TouchableOpacity,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../../theme';
 import { useTranslation } from '../../constants';
 import { useApp } from '../../context/AppContext';
@@ -35,6 +36,7 @@ export const InspectorScreen: React.FC<InspectorScreenProps> = ({
   const { colors, isDark } = useTheme();
   const t = useTranslation();
   const { activeModel, formatPrice } = useApp();
+  const insets = useSafeAreaInsets();
 
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
 
@@ -409,7 +411,11 @@ export const InspectorScreen: React.FC<InspectorScreenProps> = ({
       <View
         style={[
           styles.fixedActionBar,
-          { backgroundColor: colors.surface, borderTopColor: colors.border },
+          {
+            backgroundColor: colors.surface,
+            borderTopColor: colors.border,
+            paddingBottom: Math.max(insets.bottom, 12),
+          },
         ]}
       >
         <SecondaryButton

@@ -10,6 +10,7 @@ import {
   Platform,
 } from 'react-native';
 import { WebView, WebViewMessageEvent } from 'react-native-webview';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../../theme';
 import { useTranslation } from '../../constants';
 import { SampleModel } from '../../data/sampleModels';
@@ -65,6 +66,7 @@ export const Three3DViewport: React.FC<Three3DViewportProps> = ({
 }) => {
   const { colors, isDark } = useTheme();
   const t = useTranslation();
+  const insets = useSafeAreaInsets();
   const webViewRef = useRef<any>(null);
 
   const [currentMode, setCurrentMode] = useState<ShadingMode>(initialMode);
@@ -499,8 +501,11 @@ export const Three3DViewport: React.FC<Three3DViewportProps> = ({
     { id: 'reset', label: 'Reset' },
   ];
 
-  const topControlsTop = 12;
-  const topControlsLeft = 12;
+  // In fullscreen the viewport sits behind the status bar, so push controls down by the top inset.
+  // In embedded (non-fullscreen) mode insets don't apply — the host screen handles them.
+  const topControlsTop = isFullscreen ? insets.top + 12 : 12;
+  const topControlsLeft = isFullscreen ? Math.max(insets.left, 12) : 12;
+  const bottomControlsOffset = isFullscreen ? insets.bottom + 20 : 12;
 
   return (
     <View
@@ -714,7 +719,7 @@ export const Three3DViewport: React.FC<Three3DViewportProps> = ({
           styles.floatingPalette,
           {
             top: topControlsTop,
-            right: 12,
+            right: isFullscreen ? Math.max(insets.right, 12) : 12,
           },
         ]}
       >
@@ -763,8 +768,8 @@ export const Three3DViewport: React.FC<Three3DViewportProps> = ({
         style={[
           styles.zoomControls,
           {
-            bottom: isFullscreen ? 68 : 58,
-            right: 12,
+            bottom: bottomControlsOffset + 46,
+            right: isFullscreen ? Math.max(insets.right, 12) : 12,
           },
         ]}
       >
@@ -792,7 +797,7 @@ export const Three3DViewport: React.FC<Three3DViewportProps> = ({
         style={[
           styles.cameraPresetsRow,
           {
-            bottom: isFullscreen ? 20 : 12,
+            bottom: bottomControlsOffset,
           },
         ]}
       >

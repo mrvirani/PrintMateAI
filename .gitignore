@@ -31,7 +31,6 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # env files (can opt-in for committing if needed)
-.env*
 
 # vercel
 .vercel
@@ -49,3 +48,4 @@ PrintMateMobile/src/assets/images/models/*.webp
 # 3D model files (large binaries - serve from CDN or local dev only)
 public/models/samples/
 public/models/thumbnails/
+config.bat
