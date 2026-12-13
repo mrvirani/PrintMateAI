@@ -1,0 +1,51 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# Mobile app - model thumbnail images (large binaries, copied from public/models/thumbnails at build time)
+PrintMateMobile/src/assets/images/models/*.webp
+
+# Misc
+8cee6775-7137-4adb-9af7-6032a5770723.png
+
+# 3D model files (large binaries - serve from CDN or local dev only)
+public/models/samples/
+public/models/thumbnails/

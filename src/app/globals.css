@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-elevated: var(--bg-surface-elevated);
+  --color-surface-inset: var(--bg-surface-inset);
+  --color-viewport: var(--bg-viewport);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-hover: var(--border-hover);
+  --color-border-focus: var(--border-focus);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-accent: var(--accent-primary);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-active: var(--accent-active);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-accent-border: var(--accent-border);
+}
+
+/* ============================================================================
+   LIGHT THEME (Warm Precision Engineering Workstation)
+   - Warm off-white application canvas
+   - Pure white content surfaces
+   - High-contrast charcoal primary text
+   - Muted slate-grey secondary text
+   - Subtle, crisp neutral borders
+   - Restrained amber/orange signature accent (#f97316)
+   - Professional dark CAD-style 3D viewport (always dark)
+   ============================================================================ */
+
+:root {
+  /* Canvas & Surfaces */
+  --bg-canvas: #f6f7f9;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f0f2f5;
+  --bg-surface-inset: #e8ecf1;
+  
+  /* 3D CAD Viewport - Glare-free dark canvas retained in both themes */
+  --bg-viewport: #13161c;
+
+  /* Borders */
+  --border-subtle: #dbe0e7;
+  --border-hover: #b8c1cc;
+  --border-focus: #f97316;
+
+  /* Typography */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-tertiary: #64748b;
+
+  /* Signature Amber/Orange Accent */
+  --accent-primary: #f97316;
+  --accent-hover: #ea580c;
+  --accent-active: #c2410c;
+  --accent-subtle: rgba(249, 115, 22, 0.08);
+  --accent-border: rgba(249, 115, 22, 0.28);
+
+  /* Semantic Telemetry Indicators */
+  --color-pass: #059669;
+  --color-pass-subtle: rgba(5, 150, 105, 0.10);
+  --color-pass-border: rgba(5, 150, 105, 0.25);
+  
+  --color-warning: #d97706;
+  --color-warning-subtle: rgba(217, 119, 6, 0.10);
+  --color-warning-border: rgba(217, 119, 6, 0.25);
+  
+  --color-fail: #dc2626;
+  --color-fail-subtle: rgba(220, 38, 38, 0.10);
+  --color-fail-border: rgba(220, 38, 38, 0.25);
+  
+  --color-info: #64748b;
+  --color-info-subtle: rgba(100, 116, 139, 0.10);
+  --color-info-border: rgba(100, 116, 139, 0.25);
+}
+
+/* ============================================================================
+   DARK THEME (Graphite CAD Engineering Workstation)
+   - Graphite canvas background
+   - Distinct surface elevations
+   - Comfortable text contrast (off-white & slate)
+   - Muted technical borders
+   - Same amber/orange signature accent (#f97316)
+   - Professional dark CAD-style 3D viewport (always dark)
+   ============================================================================ */
+
+html.dark {
+  /* Canvas & Surfaces */
+  --bg-canvas: #0d0f12;
+  --bg-surface: #14171d;
+  --bg-surface-elevated: #1c2028;
+  --bg-surface-inset: #090b0e;
+  
+  /* 3D CAD Viewport - Glare-free dark canvas */
+  --bg-viewport: #111317;
+
+  /* Borders */
+  --border-subtle: #222733;
+  --border-hover: #333b4c;
+  --border-focus: #f97316;
+
+  /* Typography */
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --text-tertiary: #6b7280;
+
+  /* Signature Amber/Orange Accent */
+  --accent-primary: #f97316;
+  --accent-hover: #fb923c;
+  --accent-active: #ea580c;
+  --accent-subtle: rgba(249, 115, 22, 0.12);
+  --accent-border: rgba(249, 115, 22, 0.35);
+
+  /* Semantic Telemetry Indicators */
+  --color-pass: #10b981;
+  --color-pass-subtle: rgba(16, 185, 129, 0.12);
+  --color-pass-border: rgba(16, 185, 129, 0.28);
+  
+  --color-warning: #f59e0b;
+  --color-warning-subtle: rgba(245, 158, 11, 0.12);
+  --color-warning-border: rgba(245, 158, 11, 0.28);
+  
+  --color-fail: #ef4444;
+  --color-fail-subtle: rgba(239, 68, 68, 0.12);
+  --color-fail-border: rgba(239, 68, 68, 0.28);
+  
+  --color-info: #94a3b8;
+  --color-info-subtle: rgba(148, 163, 184, 0.12);
+  --color-info-border: rgba(148, 163, 184, 0.28);
+}
+
+/* ============================================================================
+   ROOT STYLING & BASE RESET
+   ============================================================================ */
+
+html {
+  background-color: var(--bg-canvas);
+  color-scheme: light dark;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tabular figures for coordinates, dimensions, face counts, and costs */
+.tabular-nums,
+[data-tabular-nums="true"] {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* ============================================================================
+   PRECISION SCROLLBARS
+   ============================================================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-hover);
+}
+
+/* Custom hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrintMate AI — Product Requirements & Agentic Development Plan</title>
+<style>
+:root{--bg:#f5f7fb;--paper:#fff;--ink:#172033;--muted:#5e687b;--line:#e2e7f0;--blue:#315efb;--blue2:#edf2ff;--green:#087f5b;--amber:#946200;--red:#b42318;--shadow:0 8px 28px rgba(20,35,70,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;padding:28px}
+nav{position:sticky;top:20px;align-self:start;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;max-height:calc(100vh - 40px);overflow:auto}
+.brand{font-weight:800;font-size:19px;letter-spacing:-.5px}.brand span{color:var(--blue)}.navsub{font-size:12px;color:var(--muted);margin:3px 0 18px}
+nav a{display:block;color:#44506a;text-decoration:none;padding:7px 9px;border-radius:8px;font-size:13px}nav a:hover{background:var(--blue2);color:var(--blue)}
+main{min-width:0}.hero{background:linear-gradient(135deg,#172b62,#315efb);color:white;border-radius:20px;padding:38px;box-shadow:var(--shadow)}
+.eyebrow{text-transform:uppercase;letter-spacing:1.5px;font-size:11px;font-weight:800;opacity:.8}.hero h1{font-size:clamp(30px,4vw,48px);line-height:1.08;letter-spacing:-1.6px;margin:12px 0}.hero p{max-width:780px;color:#e3eaff;margin:0;font-size:16px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.pill{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);border-radius:99px;padding:5px 11px;font-size:12px}
+section{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:28px;margin-top:20px;box-shadow:var(--shadow);scroll-margin-top:18px}
+h2{font-size:25px;letter-spacing:-.7px;margin:0 0 14px}h3{font-size:17px;margin:22px 0 8px}h4{font-size:14px;margin:14px 0 5px}p{margin:8px 0;color:#364258}ul,ol{padding-left:22px;color:#364258}li{margin:5px 0}
+.lead{font-size:16px;color:#364258}.muted,.small{color:var(--muted)}.small{font-size:12px}
+.callout{padding:14px 16px;border-radius:11px;background:var(--blue2);border-left:4px solid var(--blue);margin:14px 0;color:#24365f}
+.warn{background:#fff7e6;border-left-color:#d99a16;color:#684900}.good{background:#eaf8f2;border-left-color:#13956b;color:#075c43}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fff}.card h3{margin:0 0 6px}.tag{display:inline-block;background:#eef1f7;color:#46516a;border-radius:6px;padding:2px 7px;font-size:11px;margin:2px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}th{background:#f7f9fc;color:#39445a}
+code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}code{background:#f0f3f8;padding:2px 5px;border-radius:5px;font-size:.9em}pre{white-space:pre-wrap;word-break:break-word;background:#111827;color:#e5e7eb;padding:18px;border-radius:12px;font-size:12px;line-height:1.6;overflow:auto}
+.checklist{list-style:none;padding:0}.checklist li{padding-left:26px;position:relative}.checklist li:before{content:"□";position:absolute;left:0;color:var(--blue);font-size:18px;top:-2px}
+.phase{border-left:3px solid var(--blue);padding-left:18px;margin:22px 0}.phase .status{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--blue);font-weight:800}
+footer{padding:24px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:900px){.layout{grid-template-columns:1fr;padding:12px}nav{position:relative;top:auto;max-height:none}.grid{grid-template-columns:1fr}.hero{padding:26px}section{padding:20px}}
+@media print{body{background:white}.layout{display:block;padding:0}nav{display:none}.hero,section{box-shadow:none;break-inside:avoid}.hero{border-radius:0}a{color:inherit}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <div class="brand">PrintMate <span>AI</span></div>
+  <div class="navsub">Product blueprint · v1.0 · 01 Nov 2026</div>
+  <a href="#overview">01 · Product overview</a>
+  <a href="#principles">02 · Product principles</a>
+  <a href="#scope">03 · Scope & boundaries</a>
+  <a href="#journey">04 · User journey</a>
+  <a href="#requirements">05 · Functional requirements</a>
+  <a href="#stack">06 · Technology stack</a>
+  <a href="#architecture">07 · Architecture</a>
+  <a href="#data">08 · Data & file handling</a>
+  <a href="#phases">09 · Delivery phases</a>
+  <a href="#testing">10 · Testing & validation</a>
+  <a href="#security">11 · Security & reliability</a>
+  <a href="#revenue">12 · Business validation</a>
+  <a href="#acceptance">13 · Definition of done</a>
+  <a href="#agent">14 · Master agent prompt</a>
+  <a href="#workflow">15 · Agent workflow</a>
+  <a href="#decisions">16 · Decision log</a>
+</nav>
+<main>
+<header class="hero">
+  <div class="eyebrow">Product requirements document · Agentic build specification</div>
+  <h1>PrintMate AI</h1>
+  <p>A browser-based workspace that helps people inspect 3D files, understand print readiness, estimate print costs and prepare files for a real slicer workflow — without requiring the product team to own a 3D printer.</p>
+  <div class="meta"><span class="pill">Version 1.0</span><span class="pill">Status: Proposed baseline</span><span class="pill">Web-first MVP</span><span class="pill">Next.js + TypeScript</span></div>
+</header>
+
+<section id="overview">
+<h2>01. Product overview</h2>
+<p class="lead"><strong>Product vision:</strong> Make the first steps of 3D printing understandable and accessible to beginners, hobbyists and small print-service businesses.</p>
+<div class="callout good"><strong>Core strategy:</strong> Build a useful, testable software product first. Do not buy a printer to begin development. Use sample models, browser-based geometry checks and established slicer software for comparison. Arrange a small number of paid or partner-assisted physical prints only when a feature needs real-world validation.</div>
+<div class="grid">
+ <div class="card"><h3>Primary users</h3><p>Beginners exploring 3D printing, hobbyists who receive STL files, and small print-service operators who need quick file checks and cost estimates.</p></div>
+ <div class="card"><h3>Core problem</h3><p>Users often do not know whether a model is structurally printable, what settings matter, how much material it may use, or what a print might cost.</p></div>
+ <div class="card"><h3>MVP promise</h3><p>Upload a supported 3D file, inspect it in 3D, run transparent geometry checks and calculate an editable approximate cost estimate.</p></div>
+ <div class="card"><h3>Not the promise</h3><p>We do not guarantee a successful physical print, replace a slicer, or claim exact print time, material use or mechanical strength.</p></div>
+</div>
+<h3>Product success signals</h3>
+<ul><li>A first-time user can upload and inspect a supported model without assistance.</li><li>The app explains each check in plain language and shows limitations.</li><li>Cost estimates are reproducible from visible inputs.</li><li>Users return with another file or ask to use the tool for a real job.</li></ul>
+</section>
+
+<section id="principles">
+<h2>02. Non-negotiable product principles</h2>
+<ol>
+<li><strong>Requirements are the source of truth.</strong> Agents must not silently change the product direction, stack, user journey or acceptance criteria.</li>
+<li><strong>Small increments.</strong> Implement one approved phase and get it reviewed before starting the next.</li>
+<li><strong>Honest results.</strong> Distinguish verified geometry facts, heuristic warnings and estimates.</li>
+<li><strong>Local-first file processing where practical.</strong> Do not upload user 3D files to a third-party service unless the user explicitly chooses a feature that requires it.</li>
+<li><strong>No printer required for MVP development.</strong> Physical validation is a later, explicitly planned activity.</li>
+<li><strong>No fake functionality.</strong> Do not show buttons or metrics that are not connected to working behaviour.</li>
+<li><strong>Accessible and responsive.</strong> Support desktop first for detailed 3D work, while keeping essential flows usable on mobile.</li>
+<li><strong>Keep dependencies replaceable.</strong> Isolate AI providers, geometry engines and slicer integrations behind adapters.</li>
+</ol>
+<div class="callout warn"><strong>Agent constraint:</strong> If a requirement is ambiguous, stop and ask a focused question or record an assumption for approval. Do not invent a feature to fill the gap.</div>
+</section>
+
+<section id="scope">
+<h2>03. Scope and boundaries</h2>
+<h3>Included in MVP (Phase 1)</h3>
+<ul class="checklist">
+<li>Marketing / product landing page with clear feature explanation.</li>
+<li>Workspace with STL upload and sample model loading.</li>
+<li>Interactive 3D viewer: orbit, zoom, pan, reset camera and fit-to-model.</li>
+<li>Model information: dimensions, triangle count and file size where available.</li>
+<li>Initial mesh checks with clear explanation and severity.</li>
+<li>Editable print-cost calculator with disclosed assumptions.</li>
+<li>Export/download of the original uploaded file.</li>
+<li>Helpful empty, loading, invalid-file and error states.</li>
+<li>Documentation, tests and a demo dataset.</li>
+</ul>
+<h3>Explicitly out of scope for MVP</h3>
+<ul>
+<li>Generating production-ready 3D models from text or images.</li>
+<li>Building a complete CAD editor or a slicer engine.</li>
+<li>Sending jobs directly to printers or controlling printer hardware.</li>
+<li>Guaranteeing overhang, wall thickness, strength or print success for every printer/material combination.</li>
+<li>Marketplace, user-to-user payments, subscriptions and team accounts.</li>
+<li>Native iOS / Android applications.</li>
+<li>Automatic mesh repair that silently changes user geometry.</li>
+<li>Full 3MF project support until its container structure, metadata and embedded assets are deliberately implemented and tested.</li>
+</ul>
+<div class="callout"><strong>Scope rule:</strong> STL is the first supported upload format. 3MF can be added in a later approved phase. Do not claim 3MF support just because a library can display a subset of its contents.</div>
+</section>
+
+<section id="journey">
+<h2>04. Main user journey</h2>
+<ol>
+<li>User opens PrintMate AI and selects <strong>Try sample model</strong> or <strong>Upload STL</strong>.</li>
+<li>App validates file extension, size and parseability before loading.</li>
+<li>Viewer displays the model and provides camera controls.</li>
+<li>Analysis panel shows model measurements and checks, each labelled as Pass, Warning, Failed or Not checked.</li>
+<li>User enters printer/material assumptions in the cost calculator.</li>
+<li>App displays a range or estimate with a breakdown and a clear note that a slicer is needed for more reliable print estimates.</li>
+<li>User downloads the original file or follows the documented workflow to open it in Cura / OrcaSlicer.</li>
+</ol>
+<h3>Key screens</h3>
+<table><thead><tr><th>Screen</th><th>Purpose</th><th>Must contain</th></tr></thead><tbody>
+<tr><td>Landing</td><td>Explain value and get users into workspace</td><td>Primary CTA, supported formats, limitations</td></tr>
+<tr><td>Workspace</td><td>Upload or load sample</td><td>Drop zone, browse button, sample library, upload rules</td></tr>
+<tr><td>Model inspector</td><td>Understand the 3D file</td><td>Viewer, measurements, analysis summary, file details</td></tr>
+<tr><td>Cost calculator</td><td>Estimate a job's cost</td><td>Editable assumptions, transparent calculation, result breakdown</td></tr>
+<tr><td>Help / methodology</td><td>Explain what results mean</td><td>Check definitions, limitations, slicer hand-off steps</td></tr>
+</tbody></table>
+</section>
+
+<section id="requirements">
+<h2>05. Functional requirements</h2>
+<h3>FR-01 · File upload</h3>
+<ul><li>Accept STL files only in MVP (binary and ASCII if supported by the selected parser).</li><li>Provide drag-and-drop and file-picker upload.</li><li>Set a configurable maximum file size; initial proposed limit: 50 MB.</li><li>Reject unsupported files with a useful message. Never trust the filename extension alone.</li><li>Do not persist uploaded files on a server in MVP. Process in the browser and release object URLs / geometry resources when cleared.</li></ul>
+<h3>FR-02 · 3D viewer</h3>
+<ul><li>Render the uploaded mesh using Three.js.</li><li>Support orbit, zoom, pan, reset view, fit-to-object and a grid/axes toggle.</li><li>Show a loading state while parsing and rendering.</li><li>Handle very large or malformed files without crashing the entire application.</li><li>Provide a clear message when a file cannot be rendered.</li></ul>
+<h3>FR-03 · Model metadata</h3>
+<ul><li>Show bounding-box dimensions in millimetres only when the file scale is known or explicitly assumed.</li><li>Show triangle/face count and file size.</li><li>Show model volume only when a valid closed mesh makes the calculation meaningful.</li><li>Clearly label units and any assumed scale. STL itself does not reliably encode units.</li></ul>
+<h3>FR-04 · Mesh checks</h3>
+<table><thead><tr><th>Check</th><th>MVP behaviour</th><th>Result wording</th></tr></thead><tbody>
+<tr><td>Parse validity</td><td>Can parser load a non-empty mesh?</td><td>File readable / Could not read file</td></tr>
+<tr><td>Degenerate triangles</td><td>Detect zero/near-zero area faces where feasible</td><td>Potential degenerate faces found</td></tr>
+<tr><td>Watertightness</td><td>Check edge manifold / boundary edges with a documented algorithm</td><td>Closed mesh detected / Open boundaries detected / Unable to determine</td></tr>
+<tr><td>Normals</td><td>Check missing or inconsistent face orientation where feasible</td><td>Normals appear consistent / Review normals</td></tr>
+<tr><td>Bounding dimensions</td><td>Compare model bounds with user-entered build volume</td><td>Fits configured build volume / Exceeds configured volume</td></tr>
+<tr><td>Thin walls / overhangs</td><td>Do not claim reliable detection in initial MVP</td><td>Not checked — use a slicer for this analysis</td></tr>
+</tbody></table>
+<p class="small">Mesh analysis is technically subtle. A mesh can be non-manifold, self-intersecting or composed of multiple shells. The UI must avoid presenting a single “printable” green score as a guarantee.</p>
+<h3>FR-05 · Cost calculator</h3>
+<p>Inputs: filament price per kg, estimated filament mass in grams, machine electricity draw in watts, electricity price per kWh, estimated print duration, machine hourly rate (optional), labour / finishing (optional), waste percentage and desired margin or markup.</p>
+<p>Calculations must be deterministic and unit-tested:</p>
+<ul><li>Material cost = (estimated grams ÷ 1000) × filament price per kg.</li><li>Electricity cost = (watts ÷ 1000) × hours × electricity price per kWh.</li><li>Machine cost = hours × machine hourly rate, if enabled.</li><li>Waste cost = material cost × waste percentage.</li><li>Estimated total = material + electricity + machine + labour + waste.</li></ul>
+<p>Do not invent filament mass or print duration from STL geometry alone. Until a slicer estimate is imported or entered, ask the user to enter these values and label them as user-provided estimates.</p>
+<h3>FR-06 · Slicer hand-off</h3>
+<ul><li>Provide a help guide for opening an STL in Cura or OrcaSlicer.</li><li>Do not claim the browser app generated G-code in MVP.</li><li>Later, consider importing slicer-produced estimates or G-code metadata through a documented, validated workflow.</li></ul>
+<h3>FR-07 · Sample library</h3>
+<ul><li>Include a small set of legally reusable sample STL files with source and licence recorded.</li><li>Include varied examples: simple cube, phone stand, simple bracket and a deliberately problematic mesh if a suitable test fixture is available.</li><li>Do not use random internet files without confirming redistribution rights.</li></ul>
+</section>
+
+<section id="stack">
+<h2>06. Technology stack</h2>
+<table><thead><tr><th>Layer</th><th>Choice</th><th>Reason / constraint</th></tr></thead><tbody>
+<tr><td>Framework</td><td>Next.js App Router + React + TypeScript</td><td>Web application, routing, SEO pages and typed components.</td></tr>
+<tr><td>Styling</td><td>Tailwind CSS</td><td>Consistent responsive UI; avoid visual effects that harm clarity.</td></tr>
+<tr><td>3D rendering</td><td>Three.js with React Three Fiber (R3F) and Drei, or plain Three.js</td><td>Choose one rendering approach and keep it consistent. Use client-only loading for WebGL.</td></tr>
+<tr><td>STL parsing</td><td>Three.js STLLoader</td><td>First-pass STL parsing and BufferGeometry.</td></tr>
+<tr><td>Mesh analysis</td><td>Dedicated geometry utility module; evaluate a maintained mesh library before committing</td><td>Do not write complex topology algorithms casually. Document tested cases and limitations.</td></tr>
+<tr><td>Forms / validation</td><td>React Hook Form + Zod (optional)</td><td>Typed inputs and validation for calculator settings.</td></tr>
+<tr><td>State</td><td>React state initially; Zustand only if cross-screen state becomes complex</td><td>Avoid unnecessary architecture.</td></tr>
+<tr><td>Backend</td><td>No backend required for Phase 1</td><td>Browser-local processing reduces cost and privacy exposure.</td></tr>
+<tr><td>Database / auth</td><td>Defer; evaluate Supabase only when accounts or cloud projects are approved</td><td>Do not introduce auth or database without a real requirement.</td></tr>
+<tr><td>Testing</td><td>Vitest + Testing Library; Playwright for end-to-end</td><td>Unit, component and browser-level coverage.</td></tr>
+<tr><td>Hosting</td><td>Vercel or another Next.js-compatible host</td><td>Deploy preview and production environments; confirm file and runtime limits.</td></tr>
+</tbody></table>
+<div class="callout warn"><strong>Dependency decision gate:</strong> Before adding a mesh-repair, AI 3D generation or slicing dependency, the agent must present options, licence, maintenance status, browser/server compatibility, bundle size, cost and known limitations. Wait for approval.</div>
+</section>
+
+<section id="architecture">
+<h2>07. Proposed architecture</h2>
+<pre>src/
+  app/
+    (marketing)/
+      page.tsx
+    workspace/
+      page.tsx
+    help/
+      page.tsx
+    layout.tsx
+    globals.css
+  components/
+    layout/
+    upload/
+    viewer/
+    analysis/
+    calculator/
+    feedback/
+    ui/
+  features/
+    model/
+      components/
+      hooks/
+      services/
+      types/
+      utils/
+    mesh-analysis/
+      checks/
+      services/
+      types/
+    cost-estimator/
+      components/
+      calculations/
+      schemas/
+      types/
+  lib/
+    three/
+    file-validation/
+    units/
+    errors/
+  data/
+    sample-models.ts
+  tests/
+    fixtures/
+    unit/
+    e2e/
+  docs/
+    PRD.html
+    DECISIONS.md
+    TESTING.md</pre>
+<h3>Architecture rules</h3>
+<ul><li>Keep Three.js / WebGL code in client components. Do not import browser-only APIs into Server Components.</li><li>Separate file parsing, geometry analysis, UI display and cost calculations.</li><li>Use typed domain models for file metadata, analysis results and calculator inputs.</li><li>Keep calculations pure and testable.</li><li>Handle cleanup of geometries, materials, renderers, event listeners and object URLs.</li><li>Use an adapter boundary for future AI generation providers and slicer integrations.</li></ul>
+</section>
+
+<section id="data">
+<h2>08. Data, files and privacy</h2>
+<ul><li>Phase 1 files remain in browser memory; no account is required.</li><li>Never send a user's model to an AI provider, analytics service or storage service without clear disclosure and consent.</li><li>Validate MIME/type hints, extension, size and parser result. Treat uploaded files as untrusted input.</li><li>Do not execute uploaded G-code or any content from a model file.</li><li>Provide a Clear model action that releases resources and resets state.</li><li>For future cloud storage, define retention, deletion, access control and file-size policies before implementation.</li></ul>
+</section>
+
+<section id="phases">
+<h2>09. Delivery phases and gates</h2>
+<div class="phase"><div class="status">Phase 0 · Research and foundation</div><h3>Freeze the product direction</h3>
+<p><strong>Deliverables:</strong> repository setup, PRD approval, architecture note, design direction, dependency review, sample-file licence register and a short competitor / user-problem research note.</p>
+<ul><li>Confirm supported browser targets and initial upload limit.</li><li>Set up Next.js, TypeScript, linting, formatting and tests.</li><li>Build a minimal responsive shell and error boundary.</li></ul>
+<p><strong>Exit gate:</strong> app runs locally and in preview deployment; requirements and decisions are committed.</p></div>
+<div class="phase"><div class="status">Phase 1 · MVP</div><h3>Upload, inspect, analyse and estimate</h3>
+<p><strong>Deliverables:</strong> STL upload, viewer, model metadata, initial mesh checks, cost calculator, sample models and slicer hand-off guide.</p>
+<ul><li>Implement each requirement FR-01 to FR-07.</li><li>Add unit tests for calculations and geometry fixtures.</li><li>Add end-to-end tests for sample load, upload, invalid file and reset.</li><li>Deploy a private beta and record user feedback.</li></ul>
+<p><strong>Exit gate:</strong> all Phase 1 acceptance criteria pass; no critical crashes; known limitations visible in UI.</p></div>
+<div class="phase"><div class="status">Phase 2 · AI assistance (approval required)</div><h3>Introduce AI only where it adds measurable value</h3>
+<p>Candidate features: prompt-to-3D provider integration, design prompt helper, model explanation and guided recommendations. Select one provider only after comparing API quality, export formats, licensing, latency, pricing and data policy.</p>
+<p><strong>Exit gate:</strong> generated outputs are downloadable, inspected by the same validation pipeline and labelled as AI-generated. Do not call a generated model print-ready without slicer and physical validation.</p></div>
+<div class="phase"><div class="status">Phase 3 · Slicer workflow and real-world validation</div><h3>Compare estimates with established slicers and physical prints</h3>
+<p>Use Cura / OrcaSlicer as external reference tools. Define exact printer profile, nozzle, material, layer height, infill, supports and other settings for comparisons. Arrange sample prints through a local service or community partner.</p>
+<p><strong>Exit gate:</strong> documented comparison results across several models and settings; known accuracy limitations; at least one external printer operator has reviewed the workflow.</p></div>
+<div class="phase"><div class="status">Phase 4 · Monetisation (approval required)</div><h3>Validate willingness to pay before building billing</h3>
+<p>Interview users and print-service businesses. Test paid pilot / early access manually before implementing subscriptions. Only then decide on auth, database, payments, quotas and support workflow.</p>
+<p><strong>Exit gate:</strong> evidence of repeated usage and willingness to pay; approved pricing and operating costs.</p></div>
+</section>
+
+<section id="testing">
+<h2>10. Testing and verification without owning a printer</h2>
+<div class="grid">
+<div class="card"><h3>Level A · Automated tests</h3><ul><li>Valid ASCII and binary STL fixtures</li><li>Empty and corrupted files</li><li>Large file handling</li><li>Known bounding box and triangle counts</li><li>Geometry edge cases</li><li>Calculator formulas and rounding</li></ul></div>
+<div class="card"><h3>Level B · Reference software</h3><ul><li>Open the same STL in Cura / OrcaSlicer</li><li>Compare dimensions and mesh warnings</li><li>Compare slicer time and material estimates only when identical settings are used</li><li>Record software versions and printer profiles</li></ul></div>
+<div class="card"><h3>Level C · Human review</h3><ul><li>Ask 3D printing users to try the workflow</li><li>Ask what warnings are confusing or missing</li><li>Observe a beginner using the app</li><li>Collect screenshots and anonymised feedback with consent</li></ul></div>
+<div class="card"><h3>Level D · Physical validation</h3><ul><li>Use a local print service / partner</li><li>Start with 2–5 carefully chosen models</li><li>Record printer, material and slicer settings</li><li>Photograph results and note failures</li></ul></div>
+</div>
+<h3>Test matrix baseline</h3>
+<table><thead><tr><th>Fixture</th><th>Expected verification</th></tr></thead><tbody>
+<tr><td>Simple cube STL</td><td>Loads; expected bounds and face count within fixture definition.</td></tr>
+<tr><td>Simple phone stand STL</td><td>Loads and can be inspected; measurements shown.</td></tr>
+<tr><td>Open / boundary-edge mesh</td><td>Analysis reports open boundaries if the implemented check detects them.</td></tr>
+<tr><td>Degenerate-face fixture</td><td>Degenerate-face check flags the known test case.</td></tr>
+<tr><td>Unsupported file renamed .stl</td><td>Parser rejects it safely with a helpful message.</td></tr>
+<tr><td>Oversized file</td><td>Upload is rejected before expensive processing.</td></tr>
+</tbody></table>
+<div class="callout warn"><strong>Important distinction:</strong> Passing automated tests and matching a slicer's preview do not prove that a physical print will succeed. Only an actual print can validate real-world fit, finish, strength and machine-specific behaviour.</div>
+</section>
+
+<section id="security">
+<h2>11. Security, reliability and performance</h2>
+<ul><li>Set upload limits and reject unsupported formats before parsing.</li><li>Use safe error messages; do not expose stack traces or internal file paths to users.</li><li>Guard against browser memory exhaustion from huge meshes.</li><li>Use a Web Worker for expensive analysis if profiling shows the UI is blocked; do not add worker complexity before measuring.</li><li>Dispose Three.js resources on model replacement, route change and unmount.</li><li>Test keyboard access, contrast, focus states and reduced-motion preferences.</li><li>Track client errors without capturing model contents or personal file data.</li><li>Keep secrets server-side. Never put API keys in client bundles.</li></ul>
+</section>
+
+<section id="revenue">
+<h2>12. Business validation and revenue experiments</h2>
+<p>Do not assume a subscription will sell just because the product works. Validate the problem and willingness to pay.</p>
+<table><thead><tr><th>Experiment</th><th>What to learn</th><th>Success evidence</th></tr></thead><tbody>
+<tr><td>5–10 user interviews</td><td>Which file problems occur repeatedly?</td><td>Repeated pain point in users' own words.</td></tr>
+<tr><td>Clickable / working demo</td><td>Can users complete the inspection workflow?</td><td>Users complete task without developer guidance.</td></tr>
+<tr><td>Print-service operator review</td><td>Are checks and estimates useful to a business?</td><td>Operator identifies a recurring use case.</td></tr>
+<tr><td>Manual paid pilot</td><td>Will anyone pay for a real outcome?</td><td>At least one genuine paid pilot or clear purchase intent.</td></tr>
+</tbody></table>
+<p>Potential later revenue: individual Pro plan, business seats, paid batch analysis, API access or a marketplace. These are hypotheses, not committed features. Avoid adding payment integration until demand is demonstrated.</p>
+</section>
+
+<section id="acceptance">
+<h2>13. Definition of done</h2>
+<p>A feature is not done because the UI looks finished. It is done only when all relevant items are true:</p>
+<ul class="checklist">
+<li>Requirement ID is implemented without scope drift.</li>
+<li>UI includes loading, success, empty and failure states where applicable.</li>
+<li>TypeScript has no new avoidable <code>any</code> types.</li>
+<li>Business logic is separated from presentation and unit-tested.</li>
+<li>Relevant automated tests pass.</li>
+<li>Accessibility and responsive behaviour have been checked.</li>
+<li>Errors and limitations are explained honestly.</li>
+<li>No secrets or user files are leaked.</li>
+<li>Documentation and decision log are updated.</li>
+<li>Agent provides changed files, commands run, test results and known issues.</li>
+<li>Human owner reviews and approves before next phase begins.</li>
+</ul>
+</section>
+
+<section id="agent">
+<h2>14. Master prompt for the coding agent</h2>
+<p>Copy the prompt below into your agentic coding tool after providing this PRD and the repository. Keep this document as the source of truth.</p>
+<pre id="masterPrompt">You are the senior product engineer and implementation agent for PrintMate AI.
+
+SOURCE OF TRUTH
+The attached document "PrintMate AI — Product Requirements & Agentic Development Plan" is the authoritative product specification. Read it fully before making changes. Do not replace it with your own product vision.
+
+PRODUCT
+PrintMate AI is a web-first 3D file inspection and print-preparation assistant. The approved MVP is limited to STL upload, browser-based 3D preview, basic transparent mesh checks, an editable cost calculator, sample files and a slicer hand-off guide.
+
+NON-NEGOTIABLE RULES
+1. Do not change the product name, target users, approved scope, phase order, technology stack or user journey without explicit human approval.
+2. Do not add unrequested features, pages, services, AI providers, databases, authentication, payments, analytics or subscriptions.
+3. Do not claim the application can print, control a printer, generate G-code or guarantee printability in the MVP.
+4. Do not invent technical results. Distinguish measured geometry facts, heuristics, user-entered values and estimates.
+5. Do not upload user files to external services in Phase 1.
+6. Do not silently repair or modify uploaded geometry.
+7. If a requirement is ambiguous, stop and ask one concise question or write a clearly labelled proposed assumption for approval. Do not silently decide.
+8. Do not begin a later phase until the current phase passes its exit gate and the human owner approves.
+9. Preserve existing project conventions where they do not conflict with this PRD. If a conflict exists, report it before changing files.
+10. Never mark a task complete unless its acceptance criteria and tests have actually passed.
+
+WORKING METHOD
+A. First inspect the existing repository, package manager, scripts, folder structure and current implementation. Do not overwrite or scaffold over existing work blindly.
+B. Produce a short audit: what exists, what is missing, risks, commands available and any conflicts with this PRD.
+C. Convert the current approved phase into small tasks. Every task must reference requirement IDs (FR-01 etc.), files expected to change and acceptance criteria.
+D. Implement one small vertical slice at a time. After each slice, run relevant lint, typecheck, unit and/or E2E tests.
+E. Keep changes minimal and readable. Use strict TypeScript. Avoid unnecessary dependencies and abstractions.
+F. For any proposed dependency, report purpose, licence, maintenance/activity, bundle/runtime impact, browser compatibility and alternatives. Wait for approval if it changes the approved stack or introduces material cost/risk.
+G. Update docs/ progress report with completed tasks, tests, decisions, open issues and next task. Do not rewrite this PRD without approval.
+H. At the end of each work session, report: files changed, requirements completed, commands run, pass/fail results, screenshots or demo steps, known limitations and the exact next recommended task.
+
+TECHNICAL BASELINE
+- Next.js App Router, React and TypeScript.
+- Tailwind CSS for styling.
+- Three.js-based viewer, client-side only. Use one consistent approach (plain Three.js or React Three Fiber) and explain the choice before implementation.
+- Three.js STLLoader for initial STL parsing, subject to repository/dependency audit.
+- Pure, unit-tested functions for cost calculations and validation.
+- Vitest / Testing Library and Playwright where appropriate.
+- No backend, database, auth or payment system in Phase 1.
+- Browser-local file processing; release object URLs and dispose of Three.js resources.
+
+FIRST TASK — DO NOT START CODING YET
+Read the PRD and inspect the repository. Return:
+1. Repository audit.
+2. Requirement-to-existing-code map.
+3. Proposed Phase 0 task list.
+4. Any blocking questions or conflicts.
+5. Dependency recommendations with reasons.
+6. Exact acceptance criteria for Phase 0.
+
+Wait for human approval before editing code.
+
+PHASE EXECUTION
+Once approved, execute only the approved tasks for the current phase. Before moving to another phase, provide an exit-gate report and wait for approval.
+
+QUALITY BAR
+The product must be understandable to a beginner, honest about limitations, reliable with invalid files, responsive, accessible and testable. A beautiful screen with fake buttons or fabricated analysis is a failure.</pre>
+<button onclick="navigator.clipboard.writeText(document.getElementById('masterPrompt').innerText).then(()=>this.innerText='Copied!').catch(()=>this.innerText='Select and copy the prompt')">Copy master agent prompt</button>
+</section>
+
+<section id="workflow">
+<h2>15. Recommended agent workflow</h2>
+<div class="phase"><div class="status">Step 1 · Human owner</div><h3>Give the agent the PRD and repository</h3><p>Ask it to read the document and perform the audit only. No code changes yet.</p></div>
+<div class="phase"><div class="status">Step 2 · Agent</div><h3>Return audit and task breakdown</h3><p>Agent identifies current state, proposed files, risks, dependencies and acceptance criteria.</p></div>
+<div class="phase"><div class="status">Step 3 · Human owner</div><h3>Approve one bounded task</h3><p>Approve the task and its scope. Ask the agent not to proceed beyond it.</p></div>
+<div class="phase"><div class="status">Step 4 · Agent</div><h3>Implement and verify</h3><p>Agent writes code, runs tests and reports exact results. Failed tests must be disclosed, not hidden.</p></div>
+<div class="phase"><div class="status">Step 5 · Human owner</div><h3>Review the demo and approve next task</h3><p>Check the working app yourself. Update this document's progress and decision log.</p></div>
+<div class="callout good"><strong>Best practice:</strong> Keep a <code>docs/PROGRESS.md</code> and <code>docs/DECISIONS.md</code> in the repository. The HTML PRD defines what to build; the progress file records what has actually been completed; the decision log records approved changes and why.</div>
+</section>
+
+<section id="decisions">
+<h2>16. Decision log and progress tracker</h2>
+<table><thead><tr><th>ID</th><th>Decision</th><th>Status</th></tr></thead><tbody>
+<tr><td>D-001</td><td>Product name is PrintMate AI.</td><td><span class="tag">Proposed baseline</span></td></tr>
+<tr><td>D-002</td><td>Web-first product using Next.js + TypeScript.</td><td><span class="tag">Proposed baseline</span></td></tr>
+<tr><td>D-003</td><td>STL is the only upload format in MVP.</td><td><span class="tag">Proposed baseline</span></td></tr>
+<tr><td>D-004</td><td>No printer, backend, auth or payments required for Phase 1.</td><td><span class="tag">Proposed baseline</span></td></tr>
+<tr><td>D-005</td><td>AI generation is deferred until after the core inspection workflow.</td><td><span class="tag">Proposed baseline</span></td></tr>
+<tr><td>D-006</td><td>Real physical validation will use an external print service / partner.</td><td><span class="tag">Proposed baseline</span></td></tr>
+</tbody></table>
+<h3>Progress checklist</h3>
+<ul class="checklist"><li>PRD reviewed and approved by product owner</li><li>Repository audit completed</li><li>Phase 0 approved</li><li>Phase 1 MVP implemented</li><li>Automated tests pass</li><li>Private beta feedback collected</li><li>External slicer comparison completed</li><li>Physical print validation completed</li><li>Monetisation hypothesis validated</li></ul>
+<div class="callout warn"><strong>Change control:</strong> Any change to scope, phase order, core stack, data handling or product promise must be proposed in writing with impact and trade-offs, then approved by the product owner before implementation.</div>
+</section>
+<footer>PrintMate AI · Product blueprint v1.0 · Prepared as a living requirements document. Update the version and decision log whenever an approved change is made.</footer>
+</main>
+</div>
+</body>
+</html>

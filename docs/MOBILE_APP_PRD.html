@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrintMate AI Mobile — React Native CLI Product Requirements Document (PRD)</title>
+<style>
+:root{--bg:#0f1117;--paper:#161922;--card:#1e2230;--ink:#f1f5f9;--muted:#94a3b8;--line:#2a3042;--accent:#f59e0b;--accent-subtle:rgba(245,158,11,0.12);--blue:#3b82f6;--green:#10b981;--red:#ef4444;--shadow:0 8px 30px rgba(0,0,0,0.35)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.65 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;padding:28px}
+nav{position:sticky;top:20px;align-self:start;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;max-height:calc(100vh - 40px);overflow-y:auto}
+.brand{font-weight:800;font-size:18px;letter-spacing:-.5px;color:#fff}.brand span{color:var(--accent)}.navsub{font-size:11px;color:var(--muted);margin:4px 0 16px;text-transform:uppercase;letter-spacing:1px}
+nav a{display:block;color:#cbd5e1;text-decoration:none;padding:7px 10px;border-radius:8px;font-size:12.5px;transition:all .15s}nav a:hover{background:var(--accent-subtle);color:var(--accent)}
+main{min-width:0}
+.hero{background:linear-gradient(135deg,#1e1b18 0%,#271e11 50%,#3d280b 100%);border:1px solid rgba(245,158,11,0.3);color:white;border-radius:20px;padding:36px;box-shadow:var(--shadow)}
+.eyebrow{text-transform:uppercase;letter-spacing:1.5px;font-size:11px;font-weight:800;color:var(--accent)}
+.hero h1{font-size:clamp(28px,3.8vw,44px);line-height:1.15;letter-spacing:-1.2px;margin:12px 0 10px}
+.hero p{max-width:800px;color:#fde68a;margin:0;font-size:15px;line-height:1.6}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.pill{border:1px solid rgba(245,158,11,0.35);background:rgba(245,158,11,0.1);color:#fef3c7;border-radius:99px;padding:4px 12px;font-size:11.5px;font-weight:600}
+section{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px;margin-top:22px;box-shadow:var(--shadow);scroll-margin-top:20px}
+h2{font-size:22px;letter-spacing:-.6px;margin:0 0 12px;color:#fff;display:flex;align-items:center;gap:10px}
+h3{font-size:16px;margin:20px 0 8px;color:#f8fafc}
+h4{font-size:13.5px;margin:14px 0 6px;color:#e2e8f0;text-transform:uppercase;letter-spacing:.5px}
+p{margin:8px 0;color:#cbd5e1}ul,ol{padding-left:22px;color:#cbd5e1}li{margin:5px 0}
+.lead{font-size:15.5px;color:#e2e8f0}
+.callout{padding:14px 18px;border-radius:10px;background:rgba(59,130,246,0.1);border-left:4px solid var(--blue);margin:16px 0;color:#bfdbfe}
+.callout.amber{background:var(--accent-subtle);border-left-color:var(--accent);color:#fef3c7}
+.callout.green{background:rgba(16,185,129,0.1);border-left-color:var(--green);color:#a7f3d0}
+.callout.red{background:rgba(239,68,68,0.1);border-left-color:var(--red);color:#fca5a5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--card)}
+.card h3{margin:0 0 6px;color:#fff;font-size:15px}
+.tag{display:inline-block;background:#2a3044;color:#cbd5e1;border-radius:6px;padding:2px 8px;font-size:11px;font-family:monospace;margin:2px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--card);color:#e2e8f0;font-weight:600;font-family:monospace;font-size:11.5px;text-transform:uppercase}
+td{color:#cbd5e1}
+code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+code{background:#232838;color:#fcd34d;padding:2px 6px;border-radius:5px;font-size:.9em}
+pre{white-space:pre-wrap;word-break:break-word;background:#0b0d13;color:#e2e8f0;padding:16px;border-radius:12px;font-size:12px;line-height:1.6;border:1px solid var(--line);overflow:auto}
+.badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;text-transform:uppercase;font-family:monospace}
+.badge.p0{background:rgba(239,68,68,0.2);color:#fca5a5;border:1px solid rgba(239,68,68,0.3)}
+.badge.p1{background:rgba(245,158,11,0.2);color:#fde68a;border:1px solid rgba(245,158,11,0.3)}
+.badge.p2{background:rgba(59,130,246,0.2);color:#bfdbfe;border:1px solid rgba(59,130,246,0.3)}
+.checklist{list-style:none;padding:0}
+.checklist li{padding:6px 0 6px 28px;position:relative}
+.checklist input[type="checkbox"]{position:absolute;left:0;top:8px;accent-color:var(--accent);cursor:pointer}
+footer{padding:30px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:960px){.layout{grid-template-columns:1fr;padding:14px}nav{position:relative;top:auto;max-height:none}.grid{grid-template-columns:1fr}.hero{padding:24px}section{padding:18px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+  <div class="brand">PrintMate <span>CLI Mobile</span></div>
+  <div class="navsub">React Native Bare CLI PRD · v2.0</div>
+  <a href="#summary">01 · Executive Summary &amp; Moto</a>
+  <a href="#cli-decision">02 · React Native CLI Architecture</a>
+  <a href="#gallery">03 · Module 1: Zero-Load Model Gallery</a>
+  <a href="#direct-print">04 · Module 2: Direct Mobile 3D Printing</a>
+  <a href="#viewer">05 · Module 3: Touch 3D Inspector</a>
+  <a href="#calculator">06 · Module 4: Deterministic Costing (₹)</a>
+  <a href="#pdf">07 · Module 5: PDF Invoice &amp; WhatsApp Share</a>
+  <a href="#ingestion">08 · Module 6: WhatsApp File Ingestion</a>
+  <a href="#stack">09 · Technical Stack &amp; Native Libraries</a>
+  <a href="#reuse">10 · Code Reuse from Web</a>
+  <a href="#roadmap">11 · Sprint Roadmap</a>
+  <a href="#checklist">12 · Interactive Tracking Checklist</a>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="eyebrow">Product Requirements Document · Pure Native Architecture</div>
+  <h1>PrintMate AI Mobile (React Native CLI)</h1>
+  <p>A high-performance Bare React Native CLI application for iOS &amp; Android. Built on the core moto: <strong>"Easy Access First"</strong> — instant zero-load sample 3D model gallery, touch mesh inspection, deterministic Indian Rupee (₹) cost estimation, and 1-tap direct 3D printing right from your phone.</p>
+  <div class="meta">
+    <span class="pill">Framework: React Native CLI (Bare Native, NOT Expo)</span>
+    <span class="pill">Architecture: New Architecture (Bridgeless + TurboModules)</span>
+    <span class="pill">Philosophy: Easy Access · Instant Gallery · Direct Mobile Print</span>
+    <span class="pill">Currency: Indian Rupee (INR ₹)</span>
+  </div>
+</header>
+
+<!-- 01 · Executive Summary -->
+<section id="summary">
+  <h2>01 · Executive Summary &amp; Core Moto</h2>
+  <div class="callout amber">
+    <strong>Core Moto: "Easy Access First"</strong><br>
+    The app must deliver instant gratification. When a user opens PrintMate Mobile, they should <strong>NOT</strong> see an empty screen asking them to find an STL file. Instead, they immediately see a rich, curated <strong>3D Model Gallery</strong> (Doctor Doom, Batman, Geralt, Deadpool, Rocket, etc.) that loads with <strong>zero latency/download time</strong> from bundled assets. With one tap, users can inspect, quote, and print directly to their 3D printer over local WiFi.
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>🚀 Zero-Load Instant Gallery</h3>
+      <p>Bundled pre-indexed binary 3D models allow instant opening without waiting for internet or cloud downloads. Users can play with the app immediately.</p>
+    </div>
+    <div class="card">
+      <h3>🖨️ Direct Mobile 3D Printing</h3>
+      <p>Print directly from mobile to local 3D printers via OctoPrint, Moonraker (Klipper), or Bambu Lab Local LAN mode using native TCP/HTTP sockets.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · React Native CLI Architecture -->
+<section id="cli-decision">
+  <h2>02 · Why React Native CLI (Bare Native, NOT Expo)?</h2>
+  <p class="lead">By selecting <strong>React Native CLI</strong> over Expo, we achieve full control over the native iOS (CocoaPods/Xcode) and Android (Gradle/NDK) runtime layers without managed sandboxes or Expo Go limitations.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Advantages of React Native CLI</h3>
+      <ul>
+        <li><strong>Native 3D WebGL Performance:</strong> Direct integration with native OpenGL / Metal / Vulkan surfaces with zero overhead.</li>
+        <li><strong>Native Sockets &amp; mDNS:</strong> Direct Zeroconf printer discovery on local Wi-Fi networks (detecting Ender-3, Prusa, Bambu Lab printers).</li>
+        <li><strong>Direct File System &amp; Deep-Links:</strong> Unrestricted native iOS document-type associations and Android intent-filters for <code>.stl</code> and <code>.3mf</code>.</li>
+        <li><strong>TurboModules &amp; JSI:</strong> Direct C++ binary STL parsing without serialization bottlenecks.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Native Project Structure</h3>
+      <pre>
+PrintMateMobile/
+├── android/            # Native Android Studio Project
+│   ├── app/src/main/   # AndroidManifest.xml, Native Java/Kotlin
+│   └── build.gradle    # NDK &amp; Native build scripts
+├── ios/                # Native Xcode Workspace
+│   ├── Podfile         # CocoaPods Native Dependencies
+│   └── PrintMateMobile/# Info.plist, AppDelegate.mm
+├── src/                # Shared TypeScript Code
+│   ├── assets/models/  # Bundled binary STL models
+│   ├── components/     # UI &amp; 3D Viewport
+│   ├── lib/            # Reused geometry &amp; pricing logic
+│   └── screens/        # Gallery, Inspector, Calculator
+└── package.json
+      </pre>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · Module 1: Zero-Load Model Gallery -->
+<section id="gallery">
+  <h2>03 · Module 1: Zero-Load 3D Model Gallery (Easy Access First)</h2>
+  <p>The Gallery is the heartbeat of the mobile app. It matches the rich gallery experience of the web version, giving users instant models ready to inspect, quote, and print.</p>
+
+  <h4>Gallery Specifications:</h4>
+  <table>
+    <thead>
+      <tr>
+        <th>Sample Model</th>
+        <th>Category</th>
+        <th>Pre-calculated Mass</th>
+        <th>Est. Time</th>
+        <th>Default Filament</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Doctor Doom</strong></td><td>Characters &amp; Figures</td><td>212 g</td><td>4h 12m</td><td>PLA Standard (₹850/kg)</td></tr>
+      <tr><td><strong>Batman Dark Knight</strong></td><td>Characters &amp; Figures</td><td>185 g</td><td>3h 42m</td><td>PLA Standard (₹850/kg)</td></tr>
+      <tr><td><strong>Geralt of Rivia</strong></td><td>Sculptures &amp; Art</td><td>240 g</td><td>4h 48m</td><td>PETG Standard (₹950/kg)</td></tr>
+      <tr><td><strong>Deadpool Buddy</strong></td><td>Characters &amp; Figures</td><td>120 g</td><td>2h 24m</td><td>PLA Standard (₹850/kg)</td></tr>
+      <tr><td><strong>Rocket Raccoon</strong></td><td>Characters &amp; Figures</td><td>165 g</td><td>3h 18m</td><td>PLA Standard (₹850/kg)</td></tr>
+      <tr><td><strong>Donatello Turtle</strong></td><td>Characters &amp; Figures</td><td>190 g</td><td>3h 48m</td><td>PLA Standard (₹850/kg)</td></tr>
+      <tr><td><strong>Mechanical Engine Block</strong></td><td>Mechanical &amp; Functional</td><td>310 g</td><td>6h 12m</td><td>ABS Engineering (₹850/kg)</td></tr>
+    </tbody>
+  </table>
+
+  <ul>
+    <li><strong>Bundled Binary Assets:</strong> Models are packaged into local app assets (or fast pre-indexed SQLite/MMKV cache) so tapping any card loads the 3D model into memory in <strong>under 100 milliseconds</strong>.</li>
+    <li><strong>Category Quick-Pills:</strong> Filter by All, Characters, Sculptures, Mechanical, and Functional.</li>
+    <li><strong>1-Tap Action Sheet:</strong> Each card has instant action buttons: <code>Inspect 3D</code>, <code>Cost Estimate (₹)</code>, and <code>Direct Print</code>.</li>
+  </ul>
+</section>
+
+<!-- 04 · Module 2: Direct Mobile 3D Printing -->
+<section id="direct-print">
+  <h2>04 · Module 2: Direct Mobile 3D Printing (Print from Phone)</h2>
+  <p>Users shouldn't need to transfer files to an SD card or open their computer just to start a print.</p>
+  <ul>
+    <li><strong>Local Wi-Fi Printer Discovery:</strong> Uses native Zeroconf / Bonjour (<code>react-native-zeroconf</code>) to discover 3D printers on the local network (OctoPrint, Klipper Moonraker, PrusaLink, Bambu Lab).</li>
+    <li><strong>Direct 1-Click Print Dispatch:</strong> Sends the G-code or pre-sliced model stream to the printer's REST/WebSocket endpoint with 1 tap from mobile.</li>
+    <li><strong>Live Print Station Telemetry:</strong> Real-time hotend temperature, heated bed temperature, and print progress bar displayed right on phone screen.</li>
+  </ul>
+</section>
+
+<!-- 05 · Module 3: Touch 3D Inspector -->
+<section id="viewer">
+  <h2>05 · Module 3: Touch-Optimized 3D Mesh Inspector</h2>
+  <p>Smooth, low-latency 60 FPS 3D canvas optimized for smartphone touchscreens using Three.js with hardware-accelerated mobile WebGL.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Touch Gesture</th>
+        <th>Action</th>
+        <th>Implementation Detail</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Single Finger Drag</strong></td><td>Orbit 3D Camera</td><td>Spherical coordinates rotation around mesh center of mass.</td></tr>
+      <tr><td><strong>Two-Finger Pinch</strong></td><td>Zoom In / Out</td><td>Smooth FOV interpolation with minimum distance boundary clamping.</td></tr>
+      <tr><td><strong>Two-Finger Drag</strong></td><td>Pan Camera</td><td>Translates camera target in view-plane space.</td></tr>
+      <tr><td><strong>Double Tap</strong></td><td>Reset Viewport</td><td>Smoothly animates camera back to 45° isometric auto-framed bounding box.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 06 · Module 4: Deterministic Costing -->
+<section id="calculator">
+  <h2>06 · Module 4: Deterministic Cost Estimator (India Tariff)</h2>
+  <p>Direct port of the verified physical calculation engine from the PrintMate web application.</p>
+  
+  <div class="callout green">
+    <strong>Locked Inputs Policy:</strong> Both <code>Filament Mass</code> and <code>Print Time</code> remain locked (read-only) with a <code>Fixed 🔒</code> badge. Users adjust <strong>Infill %</strong> (10% - 100%) or change the <strong>Material</strong>, which instantly re-evaluates mass and runtime without user error.
+  </div>
+
+  <h4>Material Calibration (Indian Retail Spool Rates):</h4>
+  <table>
+    <thead>
+      <tr><th>Material</th><th>Density</th><th>Indian Tariff (₹/kg)</th><th>Typical Application</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>PLA</strong></td><td>1.24 g/cm³</td><td>₹850 / kg</td><td>Standard figurines &amp; rapid prototypes</td></tr>
+      <tr><td><strong>PETG</strong></td><td>1.27 g/cm³</td><td>₹950 / kg</td><td>Functional mechanical parts &amp; water resistance</td></tr>
+      <tr><td><strong>ABS</strong></td><td>1.05 g/cm³</td><td>₹850 / kg</td><td>High temperature enclosures</td></tr>
+      <tr><td><strong>TPU</strong></td><td>1.21 g/cm³</td><td>₹1,750 / kg</td><td>Flexible gaskets &amp; phone cases</td></tr>
+      <tr><td><strong>ASA</strong></td><td>1.07 g/cm³</td><td>₹1,400 / kg</td><td>Outdoor UV-resistant components</td></tr>
+      <tr><td><strong>PA-CF</strong></td><td>1.18 g/cm³</td><td>₹2,800 / kg</td><td>Carbon fiber industrial aerospace rigs</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 07 · Module 5: PDF Invoice & WhatsApp Share -->
+<section id="pdf">
+  <h2>07 · Module 5: Commercial PDF Invoice &amp; WhatsApp Share</h2>
+  <p>Generates the clean A4 commercial invoice in Indian Rupees (₹) and triggers the native iOS/Android Share Sheet to send directly to WhatsApp clients in 1 tap.</p>
+  <ul>
+    <li><strong>Library:</strong> <code>react-native-html-to-pdf</code> + <code>react-native-share</code>.</li>
+    <li><strong>Zero Server Latency:</strong> Rendered client-side on device in &lt; 500ms.</li>
+    <li><strong>Clean Metadata:</strong> Invoice Ref <code>PM-EST-YYYYMM-XXXX</code>, 30-day validity, itemized schedule (Material, Power, Purge), and 3D thumbnail.</li>
+  </ul>
+</section>
+
+<!-- 08 · Module 6: WhatsApp File Ingestion -->
+<section id="ingestion">
+  <h2>08 · Module 6: WhatsApp &amp; Files Deep-Linking</h2>
+  <p>Registers native file handlers in <code>AndroidManifest.xml</code> and <code>Info.plist</code> so tapping any <code>.stl</code> or <code>.3mf</code> in WhatsApp or Files opens PrintMate Mobile instantly.</p>
+</section>
+
+<!-- 09 · Technical Stack -->
+<section id="stack">
+  <h2>09 · Technical Stack &amp; Native Libraries (CLI)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Layer</th>
+        <th>Selected CLI Technology</th>
+        <th>Rationale</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Core Framework</strong></td>
+        <td><code>react-native</code> (0.76+ CLI Bare)</td>
+        <td>Pure native project with full control over Xcode &amp; Android Gradle.</td>
+      </tr>
+      <tr>
+        <td><strong>Language</strong></td>
+        <td><code>TypeScript 5.x</code></td>
+        <td>Strict typing sharing code directly with Next.js web app.</td>
+      </tr>
+      <tr>
+        <td><strong>3D Mesh Engine</strong></td>
+        <td><code>Three.js</code> + Native WebGL Surface</td>
+        <td>Hardware-accelerated 60 FPS 3D rendering with touch orbit/pan.</td>
+      </tr>
+      <tr>
+        <td><strong>Styling</strong></td>
+        <td><code>Nativewind v4 (Tailwind CSS)</code></td>
+        <td>Exact dark-mode styling tokens (<code>#0f1117</code>, <code>#f59e0b</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>File System</strong></td>
+        <td><code>react-native-fs</code> / <code>react-native-blob-util</code></td>
+        <td>Direct binary <code>ArrayBuffer</code> reading from storage &amp; deep-links.</td>
+      </tr>
+      <tr>
+        <td><strong>PDF Engine</strong></td>
+        <td><code>react-native-html-to-pdf</code></td>
+        <td>Fast client-side A4 PDF rendering.</td>
+      </tr>
+      <tr>
+        <td><strong>Native Share</strong></td>
+        <td><code>react-native-share</code></td>
+        <td>1-tap native WhatsApp, Telegram, Gmail sharing.</td>
+      </tr>
+      <tr>
+        <td><strong>Printer Discovery</strong></td>
+        <td><code>react-native-zeroconf</code></td>
+        <td>mDNS discovery for local network 3D printers.</td>
+      </tr>
+      <tr>
+        <td><strong>Local Storage</strong></td>
+        <td><code>react-native-mmkv</code></td>
+        <td>High-speed C++ key-value storage for recent models and tariffs.</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 10 · Code Reuse from Web -->
+<section id="reuse">
+  <h2>10 · Code Reuse from Web Codebase</h2>
+  <p>The following verified modules will be imported directly from the Next.js web repository with zero changes:</p>
+  <ul>
+    <li><code>src/lib/geometry-utils.ts</code> — Volume calculation, bounding box dimensions, and <code>formatPrintDuration(hours)</code> returning direct human format (e.g. <code>3h 48m</code>).</li>
+    <li><code>src/data/materials.ts</code> — Indian market retail prices and polymer density profiles.</li>
+    <li><code>src/lib/stl-parser.ts</code> — Binary and ASCII STL ArrayBuffer decoding.</li>
+  </ul>
+</section>
+
+<!-- 11 · Sprint Roadmap -->
+<section id="roadmap">
+  <h2>11 · Sprint Roadmap</h2>
+  <div class="grid">
+    <div class="card">
+      <span class="badge p0">Sprint 1</span>
+      <h3>React Native CLI Setup &amp; Shell</h3>
+      <ul>
+        <li>Initialize bare React Native CLI project with TypeScript &amp; Nativewind.</li>
+        <li>Configure CocoaPods (iOS) &amp; Android Gradle build scripts.</li>
+        <li>Setup bottom tab navigation: <code>Gallery</code>, <code>Inspector</code>, <code>Estimator</code>, <code>Printers</code>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="badge p0">Sprint 2</span>
+      <h3>Zero-Load Gallery &amp; Bundled Assets</h3>
+      <ul>
+        <li>Bundle sample models (Doctor Doom, Batman, Geralt, Deadpool, Rocket).</li>
+        <li>Build instant gallery grid with category filters and pre-indexed specs.</li>
+        <li>Implement 1-tap model activation with zero load time.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="badge p1">Sprint 3</span>
+      <h3>Touch 3D Inspector &amp; Ingestion</h3>
+      <ul>
+        <li>Setup Three.js touch viewport with Orbit/Pinch gesture controls.</li>
+        <li>Configure native Android intent-filters &amp; iOS document handlers for <code>.stl</code>.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="badge p1">Sprint 4</span>
+      <h3>Cost Estimator &amp; Direct Mobile Print</h3>
+      <ul>
+        <li>Port Indian Rupee costing engine with locked telemetry fields.</li>
+        <li>Wire <code>react-native-html-to-pdf</code> &amp; <code>react-native-share</code> for WhatsApp.</li>
+        <li>Build local printer Wi-Fi connection modal (OctoPrint / Klipper Moonraker).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · Interactive Checklist -->
+<section id="checklist">
+  <h2>12 · Interactive Development Tracker</h2>
+  <p>Track progress throughout the mobile application build:</p>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c1"><label for="c1"><strong>[CLI]</strong> Initialize React Native CLI project with TypeScript &amp; Nativewind v4</label></li>
+    <li><input type="checkbox" id="c2"><label for="c2"><strong>[Native]</strong> Configure iOS CocoaPods &amp; Android Gradle build pipeline</label></li>
+    <li><input type="checkbox" id="c3"><label for="c3"><strong>[Gallery]</strong> Package bundled sample models (Doctor Doom, Batman, Geralt, etc.)</label></li>
+    <li><input type="checkbox" id="c4"><label for="c4"><strong>[Gallery]</strong> Build zero-lag gallery UI with category filters &amp; pre-indexed specs</label></li>
+    <li><input type="checkbox" id="c5"><label for="c5"><strong>[3D]</strong> Implement Three.js touch viewport with Orbit/Pinch controls</label></li>
+    <li><input type="checkbox" id="c6"><label for="c6"><strong>[Engine]</strong> Port <code>geometry-utils.ts</code>, <code>materials.ts</code>, and <code>stl-parser.ts</code></label></li>
+    <li><input type="checkbox" id="c7"><label for="c7"><strong>[Costing]</strong> Build Indian Rupee Cost Estimator with locked Mass &amp; Time fields</label></li>
+    <li><input type="checkbox" id="c8"><label for="c8"><strong>[PDF]</strong> Wire <code>react-native-html-to-pdf</code> for commercial A4 estimate generation</label></li>
+    <li><input type="checkbox" id="c9"><label for="c9"><strong>[Share]</strong> 1-Tap native WhatsApp share via <code>react-native-share</code></label></li>
+    <li><input type="checkbox" id="c10"><label for="c10"><strong>[Print]</strong> Build Direct Mobile Print station via local Wi-Fi / OctoPrint / Moonraker</label></li>
+    <li><input type="checkbox" id="c11"><label for="c11"><strong>[Store]</strong> TestFlight (iOS) and Google Play Internal Testing release</label></li>
+  </ul>
+</section>
+</main>
+</div>
+
+<footer>
+  PrintMate AI React Native CLI Architecture &amp; Product Requirements Document · Confirmed Baseline 2026
+</footer>
+
+<script>
+document.querySelectorAll('.checklist input[type="checkbox"]').forEach(chk => {
+  const saved = localStorage.getItem('printmate_cli_mobile_' + chk.id);
+  if (saved === 'true') chk.checked = true;
+  chk.addEventListener('change', () => {
+    localStorage.setItem('printmate_cli_mobile_' + chk.id, chk.checked);
+  });
+});
+</script>
+</body>
+</html>

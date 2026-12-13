@@ -1,0 +1,78 @@
+import type { BuildVolume } from "@/types/stl";
+
+export const PRINTER_PRESETS: BuildVolume[] = [
+  {
+    id: "bambu-x1c",
+    name: "Bambu Lab X1-Carbon / P1S / A1",
+    manufacturer: "Bambu Lab",
+    x: 256,
+    y: 256,
+    z: 256,
+    shape: "rectangular",
+  },
+  {
+    id: "creality-ender-3",
+    name: "Creality Ender 3 (V2 / V3 / Pro)",
+    manufacturer: "Creality",
+    x: 220,
+    y: 220,
+    z: 250,
+    shape: "rectangular",
+  },
+  {
+    id: "prusa-mk4",
+    name: "Prusa MK4 / MK3S+",
+    manufacturer: "Prusa Research",
+    x: 250,
+    y: 210,
+    z: 220,
+    shape: "rectangular",
+  },
+  {
+    id: "bambu-a1-mini",
+    name: "Bambu Lab A1 Mini",
+    manufacturer: "Bambu Lab",
+    x: 180,
+    y: 180,
+    z: 180,
+    shape: "rectangular",
+  },
+  {
+    id: "prusa-mini",
+    name: "Prusa Mini+",
+    manufacturer: "Prusa Research",
+    x: 180,
+    y: 180,
+    z: 180,
+    shape: "rectangular",
+  },
+  {
+    id: "voron-2-4-300",
+    name: "Voron 2.4 (300mm)",
+    manufacturer: "Voron Design",
+    x: 300,
+    y: 300,
+    z: 300,
+    shape: "rectangular",
+  },
+  {
+    id: "elegoo-neptune-4",
+    name: "Elegoo Neptune 4 / Pro",
+    manufacturer: "Elegoo",
+    x: 225,
+    y: 225,
+    z: 265,
+    shape: "rectangular",
+  },
+  {
+    id: "creality-k1-max",
+    name: "Creality K1 Max",
+    manufacturer: "Creality",
+    x: 300,
+    y: 300,
+    z: 300,
+    shape: "rectangular",
+  },
+];
+
+export const DEFAULT_PRINTER: BuildVolume = PRINTER_PRESETS[0]; // Bambu Lab X1C as modern default
